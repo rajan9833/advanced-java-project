@@ -10,8 +10,11 @@ import com.basiccurde.dto.StudentDTO;
 import com.basiccurde.service.StudentService;
 
 @WebServlet("/updateStudent")
+
 public class UpdateStudentController extends HttpServlet {
+	
     private StudentService studentService = new StudentService();
+    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         try {

@@ -25,6 +25,7 @@ public class AddStudentController extends HttpServlet  {
 	    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		 
 		 	HttpSession session = request.getSession();
+		 	
 		 try {
 	            String name = request.getParameter("studentName");
 	            String email = request.getParameter("studentEmail");
@@ -47,6 +48,7 @@ public class AddStudentController extends HttpServlet  {
 	            e.printStackTrace();
 	            session.setAttribute("msg", "Something went wrong!");
 	            session.setAttribute("msgType", "danger");
+	            
 	            response.sendRedirect("student-form.jsp");
 	        }
 	    }

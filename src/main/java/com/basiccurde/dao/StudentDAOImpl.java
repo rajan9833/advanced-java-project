@@ -20,7 +20,7 @@ public class StudentDAOImpl implements IStudentDAO {
 		private static final String CALL_UPDATE = "{call sp_updateStudent(?, ?, ?, ?)}";
 		private static final String CALL_DELETE = "{call sp_deleteStudent(?)}";
 		private static final String CALL_SEARCH = "{call sp_searchStudents(?)}";
-
+		private static final String CALL_RECENT = "{call sp_getRecentStudents()}";
     
     @Override
 	public boolean saveStudent(StudentDTO student) throws Exception {
@@ -149,5 +149,21 @@ public class StudentDAOImpl implements IStudentDAO {
 		    }
 		    return list;
 		}
-	
+	@Override
+	public List<StudentDTO> getRecentStudents() throws Exception {
+	    List<StudentDTO> list = new ArrayList<>();
+	    try (Connection con = DBUtil.getConnection();
+	         CallableStatement cs = con.prepareCall(CALL_RECENT);
+	         ResultSet rs = cs.executeQuery()) {
+	        while (rs.next()) {
+	            StudentDTO dto = new StudentDTO();
+	            dto.setId(rs.getInt("id"));
+	            dto.setName(rs.getString("name"));
+	            dto.setEmail(rs.getString("email"));
+	            dto.setCourse(rs.getString("course"));
+	            list.add(dto);
+	        }
+	    }
+	    return list;
+	}
 }

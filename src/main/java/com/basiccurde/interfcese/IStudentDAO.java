@@ -23,5 +23,5 @@ public interface IStudentDAO {
 	
 	
 	List<StudentDTO> searchStudents(String keyword) throws Exception;
-
+	List<StudentDTO> getRecentStudents() throws Exception;
 }

@@ -57,6 +57,9 @@ public class StudentService {
 	        return studentDAO.searchStudents(keyword.trim());
 	    }
 
+	    public List<StudentDTO> fetchRecentStudents() throws Exception {
+	        return studentDAO.getRecentStudents();
+	    }
 
 }
 	  
