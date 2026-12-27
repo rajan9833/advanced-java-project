@@ -17,13 +17,13 @@ public class DashboardController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         try {
-            // 1. Saare students mangwaye (Total count aur Courses count nikalne ke liye)
+           
             List<StudentDTO> allStudents = studentService.fetchAllStudents();
             
-            // 2. Recent 5 students mangwaye (Dashboard table ke liye)
+            
             List<StudentDTO> recentStudents = studentService.fetchRecentStudents();
 
-            // 3. Unique courses count karne ke liye Set ka use kiya
+            
             Set<String> uniqueCourses = new HashSet<>();
             for (StudentDTO s : allStudents) {
                 if (s.getCourse() != null) {
@@ -31,7 +31,7 @@ public class DashboardController extends HttpServlet {
                 }
             }
 
-            // 4. Saara data JSP ke liye pack kiya
+           
             request.setAttribute("totalStudents", allStudents.size());
             request.setAttribute("totalCourses", uniqueCourses.size());
             request.setAttribute("recentStudents", recentStudents);

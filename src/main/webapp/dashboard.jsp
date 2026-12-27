@@ -11,15 +11,22 @@
 
     <!-- Top Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="dashboard">🎓 Student Portal</a>
-            <div class="navbar-nav ms-auto gap-2">
-                <a class="nav-link active" href="dashboard">Dashboard</a>
-                <a class="nav-link" href="listStudents">All Students</a>
-                <a class="btn btn-success btn-sm ms-2" href="student-form.jsp">+ Add Student</a>
-            </div>
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="dashboard">🎓 Student Portal</a>
+        <div class="navbar-nav ms-auto align-items-center">
+            <a class="nav-link" href="dashboard">Dashboard</a>
+            <a class="nav-link" href="listStudents">All Students</a>
+
+            <!-- YAHAN PASTE KAREIN (Welcome + Role + Logout) -->
+            <span class="navbar-text text-white ms-3 me-3">
+                Welcome, <strong>${sessionScope.loggedUser.username}</strong> 
+                <span class="badge bg-warning text-dark">${sessionScope.loggedUser.role}</span>
+            </span>
+            <a href="logout" class="btn btn-outline-danger btn-sm">Logout</a>
         </div>
-    </nav>
+    </div>
+</nav>
+
 
     <div class="container mt-4">
         <h3 class="mb-4 text-dark">Dashboard Overview</h3>

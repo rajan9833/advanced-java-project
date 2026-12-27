@@ -21,6 +21,7 @@ public class SearchStudentController extends HttpServlet {
             request.setAttribute("students", filteredList);
             request.setAttribute("searchKeyword", keyword); // Search box mein word dikhe rehne ke liye
             request.getRequestDispatcher("student-list.jsp").forward(request, response);
+       
         } catch (Exception e) {
             e.printStackTrace();
         }
