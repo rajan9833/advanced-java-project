@@ -24,7 +24,9 @@ public class LoginController extends HttpServlet {
             String username = request.getParameter("username");
             String password = request.getParameter("password");
             
-            // user DTO se user name aur passworde nikal rha hai 
+           
+            
+            // user DTO se user name aur passworde nikal rha hai aur authentication methode define ha service m  
             UserDTO user = userService.authenticate(username, password);
             
             if (user != null) {

@@ -17,10 +17,15 @@ public class LogoutController extends HttpServlet {
             session.invalidate(); 
         }
         
+      
         // Naya session banakar logout message dikhayein
+        
         HttpSession newSession = request.getSession(true);
         newSession.setAttribute("msg", "You have been logged out successfully.");
+        
         newSession.setAttribute("msgType", "success");
+        
         response.sendRedirect("login.jsp");
+    
     }
 }

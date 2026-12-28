@@ -25,19 +25,19 @@ public class AddStudentController extends HttpServlet {
         HttpSession session = request.getSession(false);
         UserDTO user = (session != null) ? (UserDTO) session.getAttribute("loggedUser") : null;
 
-        
-        if (user == null) {
-            response.sendRedirect("login.jsp");
-            return;
-        }
-       
-        if (!"ADMIN".equals(user.getRole())) {
-            session.setAttribute("msg", "Access Denied! Only ADMIN can perform this action.");
-            session.setAttribute("msgType", "danger");
-            response.sendRedirect("listStudents");
-            return;
-        }
-    
+        // ye check kre ga ki user login kr ke aay hai ki nhi 
+//        if (user == null) {
+//            response.sendRedirect("login.jsp");
+//            return;
+//        }
+//       
+//        if (!"ADMIN".equals(user.getRole())) {
+//            session.setAttribute("msg", "Access Denied! Only ADMIN can perform this action.");
+//            session.setAttribute("msgType", "danger");
+//            response.sendRedirect("listStudents");
+//            return;
+//        }
+//    
 
         try {
             String name = request.getParameter("studentName");

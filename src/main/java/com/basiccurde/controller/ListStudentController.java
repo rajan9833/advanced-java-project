@@ -19,10 +19,13 @@ public class ListStudentController extends HttpServlet {
     
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        try {
+      
+    	try {
         	List<StudentDTO> studentList = studentService.fetchAllStudents();
-         request.setAttribute("students", studentList);
-         request.getRequestDispatcher("student-list.jsp").forward(request, response);
+       
+        	request.setAttribute("students", studentList);
+         
+        	request.getRequestDispatcher("student-list.jsp").forward(request, response);
     } catch (Exception e) {
         e.printStackTrace();
     }

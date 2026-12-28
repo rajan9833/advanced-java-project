@@ -35,16 +35,16 @@ public class UpdateStudentController extends HttpServlet {
     	UserDTO user = (session != null) ? (UserDTO) session.getAttribute("loggedUser") : null;
 
     	
-    	if (user == null) {
-    	    response.sendRedirect("login.jsp");
-    	    return;
-    	}
-    	if (!"ADMIN".equals(user.getRole())) {
-    	    session.setAttribute("msg", "Access Denied! Only ADMIN can perform this action.");
-    	    session.setAttribute("msgType", "danger");
-    	    response.sendRedirect("listStudents");
-    	    return;
-    	}
+//    	if (user == null) {
+//    	    response.sendRedirect("login.jsp");
+//    	    return;
+//    	}
+//    	if (!"ADMIN".equals(user.getRole())) {
+//    	    session.setAttribute("msg", "Access Denied! Only ADMIN can perform this action.");
+//    	    session.setAttribute("msgType", "danger");
+//    	    response.sendRedirect("listStudents");
+//    	    return;
+//    	}
        
         int id = Integer.parseInt(request.getParameter("id"));
     	
