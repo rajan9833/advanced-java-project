@@ -5,6 +5,7 @@ import java.util.List;
 import com.basiccurde.dao.StudentDAOImpl;
 import com.basiccurde.dto.StudentDTO;
 import com.basiccurde.interfcese.IStudentDAO;
+import com.basiccurde.util.EmailUtil;
 
 public class StudentService {
 	 private IStudentDAO studentDAO = new StudentDAOImpl();
@@ -25,9 +26,20 @@ public class StudentService {
 		    if (student.getCourse() != null) {
 		        student.setCourse(student.getCourse().trim());
 		    }
-		    return studentDAO.saveStudent(student);
-	
-	 }
+		  
+		    boolean isSaved = studentDAO.saveStudent(student);
+
+		    // 2. Agar save ho gaya, toh student ko automatic mail bhejein
+		    if (isSaved) {
+		        new Thread(() -> {
+		            EmailUtil.sendmail(student.getEmail(), student.getName(), student.getCourse());
+		        }).start();
+		    }
+
+		    return isSaved;
+		}
+	 
+	 
 	 
 	  public List<StudentDTO> fetchAllStudents() throws Exception {
 	        return studentDAO.getAllStudents();
